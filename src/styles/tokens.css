@@ -1,0 +1,51 @@
+@theme {
+  --color-terracotta: #8b3a1b;
+  --color-terracotta-deep: #6e2b12;
+  --color-terracotta-dark: #3b1a0f;
+  --color-cream: #f4e8d8;
+  --color-ivory: #fbf4ea;
+  --color-sand: #efe4d5;
+  --color-gold: #c08b2c;
+  --color-gold-light: #e0b65a;
+  --color-sage: #6e7c5b;
+  --color-charcoal: #2b211c;
+
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:root {
+  --cream: #f4e8d8;
+  --cream-light: #fbf6ee;
+  --ivory: #fbf4ea;
+  --sand: #efe4d5;
+  --terracotta: #8b3a1b;
+  --terracotta-deep: #6e2b12;
+  --terracotta-dark: #3b1a0f;
+  --gold: #c08b2c;
+  --gold-light: #e0b65a;
+  --sage: #6e7c5b;
+  --charcoal: #2b211c;
+  --muted: #7d6a5c;
+  --line: rgba(139, 58, 27, 0.16);
+  --line-light: rgba(244, 232, 216, 0.2);
+  --header-h: 88px;
+  --container: 1440px;
+  --gutter: clamp(20px, 5vw, 80px);
+  --ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --shadow-luxe: 0 32px 80px -32px rgba(43, 33, 28, 0.45);
+  --shadow-card: 0 20px 60px -30px rgba(43, 33, 28, 0.4);
+  --radius-card: 22px;
+  color-scheme: light;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 72px;
+    --gutter: 20px;
+  }
+}

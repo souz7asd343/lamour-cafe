@@ -5,24 +5,15 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -35,28 +26,16 @@ jobs:
         run: npm ci
 
       - name: Build
-        env:
-          GITHUB_PAGES: true
         run: npm run build
 
-      - name: Setup Pages
-        usage: contents
+      - name: Deploy
+        uses: crazy-max/ghaction-pages@v6
         with:
-          basename: /lamour-cafe/
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
-
-  deploy:
-    name: Deploy
-    id: deployment
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.invocation.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: invocation
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          output_dir: ./dist
+          target: gh-pages
+          keep_files: true
+          enable_jquery: false
+          enable_hostname_cname: false
+          cname: souz7asd343.github.io/lamour-cafe
+          force_orphan: true

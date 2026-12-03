@@ -10,14 +10,6 @@ import '@fontsource/inter/latin-600.css'
 import './index.css'
 import App from './App'
 
-const root = document.getElementById('root')
-
-if (!root) {
-  throw new Error('Elemento #root não encontrado')
-}
-
-const bootImage = root.querySelector<HTMLImageElement>('#boot img')
-
 let mounted = false
 
 const paintBootThenMount = () => {
@@ -26,6 +18,11 @@ const paintBootThenMount = () => {
   // Two frames: the first lets the branded boot image paint, the second mounts React.
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
+      const root = document.getElementById('root')
+      if (!root) {
+        console.error('Elemento #root não encontrado')
+        return
+      }
       createRoot(root).render(
         <StrictMode>
           <App />
@@ -42,8 +39,11 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
 if (reduceMotion) {
   paintBootThenMount()
-} else if (bootImage) {
-  bootImage.decode().then(paintBootThenMount).catch(paintBootThenMount)
 } else {
-  paintBootThenMount()
+  const bootImage = document.querySelector('#boot img') as HTMLImageElement | null
+  if (bootImage) {
+    bootImage.decode().then(paintBootThenMount).catch(paintBootThenMount)
+  } else {
+    paintBootThenMount()
+  }
 }

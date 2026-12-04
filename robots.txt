@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /images/cardapio-lamour.pdf
+
+Sitemap: /sitemap.xml
